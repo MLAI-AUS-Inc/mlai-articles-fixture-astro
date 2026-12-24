@@ -1,0 +1,37 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import { articles, formatDate } from '../../blog.js';
+
+export function getStaticPaths() {
+  return articles.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { main, author } = post;
+---
+<Blog post={post}>
+  <article>
+    <h1>{post.title}</h1>
+    <header>
+      {author.picture && <img src={author.picture} width="48" height="48" alt="" />}
+      <div>
+        By {author.link ? <a href={author.link}>{author.name}</a> : author.name}{author.role && `, ${author.role}`}
+        <br />
+        <time datetime={post.date}>{formatDate(post.date)}</time>
+        {post.updated && <> · Updated <time datetime={post.updated}>{formatDate(post.updated)}</time></>}
+      </div>
+    </header>
+    {main && (
+      <figure>
+        <img src={main.url} alt={main.alt} width={main.width} height={main.height} />
+        {main.caption && <figcaption>{main.caption}</figcaption>}
+      </figure>
+    )}
+    <Fragment set:html={post.html} />
+    {author.bio && <footer><hr /><p>{author.bio}</p></footer>}
+  </article>
+</Blog>
+
+<style>
+  header { display: flex; align-items: center; gap: .75em; }
+</style>
