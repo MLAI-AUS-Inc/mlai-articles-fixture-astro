@@ -1,0 +1,53 @@
+---
+const { post } = Astro.props;
+const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const page = new URL(`${home}blog/${post ? post.slug + '/' : ''}`, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{post?.seoTitle || post?.title || 'Blog | MLAI framework sandbox'}</title>
+    {post && <>
+      <meta name="description" content={post.description} />
+      <meta property="og:type" content="article" />
+      <meta property="og:title" content={post.title} />
+      <meta property="og:description" content={post.description} />
+      <meta property="og:url" content={page.href} />
+      {post.main && <>
+        <meta property="og:image" content={new URL(post.main.url, page).href} />
+        <meta property="og:image:alt" content={post.main.alt} />
+      </>}
+    </>}
+  </head>
+  <body>
+    <nav>
+      <a href={home}>MLAI framework sandbox</a>
+      {post && <> / <a href={`${home}blog/`}>Blog</a></>}
+    </nav>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    max-width: 44rem;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { line-height: 1.2; }
+  nav { margin-top: 1em; }
+  article + article { margin-top: 2em; }
+  figure { margin: 1em 0; }
+  figcaption { font-style: italic; }
+  img { display: block; max-width: 100%; height: auto; }
+  blockquote {
+    margin-inline: 0;
+    padding-left: 1em;
+    border-left: 3px solid #bbb;
+  }
+  pre { padding: 1em; background: #f5f5f5; white-space: pre-wrap; }
+  table { display: block; overflow-x: auto; border-collapse: collapse; }
+  th, td { text-align: left; border: 1px solid #bbb; padding: .4em .6em; }
+</style>
