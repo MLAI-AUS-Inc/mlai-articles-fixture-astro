@@ -1,0 +1,19 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import { blog, posts, formatDate } from '../../blog';
+---
+<Blog>
+  <h1>Blog</h1>
+  {posts.length === 0 && <p>No articles yet.</p>}
+  {posts.map(post => (
+    <article>
+      <h2><a href={`${blog}${post.slug}/`}>{post.title}</a></h2>
+      <time datetime={post.date}>{formatDate(post.date)}</time>
+      <p>{post.description}</p>
+    </article>
+  ))}
+</Blog>
+<style>
+  h2 { margin-bottom: 0.3em; }
+  p { margin-top: 0.5em; }
+</style>
